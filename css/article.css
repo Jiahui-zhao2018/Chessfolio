@@ -1,0 +1,178 @@
+/*
+ * Printed-page styles. These are used both for the on-screen preview and for
+ * printing / PDF export, so the two match.
+ */
+
+.article-root {
+  --body-size: 10.5pt;
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --margin-top: 19mm;
+  --margin-side: 17mm;
+  --margin-bottom: 20mm;
+  --gutter: 7mm;
+  font-family: "EB Garamond", Garamond, Georgia, "Times New Roman", serif;
+  font-size: var(--body-size);
+  line-height: 1.3;
+  color: #111;
+  font-kerning: normal;
+  font-variant-numeric: lining-nums;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page {
+  position: relative;
+  box-sizing: border-box;
+  width: var(--page-w);
+  height: var(--page-h);
+  padding: var(--margin-top) var(--margin-side) var(--margin-bottom);
+  background: #fff;
+  overflow: hidden;
+}
+
+.page-body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.running-head {
+  position: absolute;
+  top: 10mm;
+  left: var(--margin-side);
+  right: var(--margin-side);
+  padding-bottom: 1.2mm;
+  border-bottom: 0.4pt solid #000;
+  font-size: 0.85em;
+  font-style: italic;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.folio {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10mm;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+/* Title block on the first page, spanning both columns */
+.article-head {
+  flex: none;
+  margin-bottom: 6mm;
+  padding-bottom: 4mm;
+  border-bottom: 0.6pt solid #000;
+  text-align: center;
+}
+.a-title {
+  margin: 0;
+  font-size: 2.5em;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.a-subtitle {
+  margin: 0.35em 0 0;
+  font-size: 1.25em;
+  font-style: italic;
+}
+.a-author {
+  margin: 0.6em 0 0;
+  font-size: 0.95em;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+}
+
+.columns {
+  display: flex;
+  flex: 1 1 auto;
+  gap: var(--gutter);
+  min-height: 0;
+}
+.col {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+.col-inner {
+  display: flow-root;
+}
+.col-inner > :first-child {
+  margin-top: 0 !important;
+}
+
+/* Text */
+.a-text,
+.a-moves {
+  margin: 0 0 0.55em;
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  orphans: 1;
+  widows: 1;
+}
+.a-moves {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+.a-heading {
+  margin: 1.1em 0 0.4em;
+  font-size: 1.2em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+}
+.cont-next {
+  margin-bottom: 0 !important;
+  text-align-last: justify;
+}
+.article-root b { font-weight: 700; }
+.article-root i { font-style: italic; }
+
+/* Figurines inside text */
+.fig {
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  margin: 0 0.02em 0 0;
+  vertical-align: -0.08em;
+  overflow: visible;
+}
+
+/* Diagrams */
+.a-diagram {
+  margin: 0.7em 0 0.9em;
+  padding: 0;
+  break-inside: avoid;
+}
+.diagram-inner {
+  margin: 0 auto;
+}
+.board-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.a-diagram figcaption {
+  margin-top: 0.15em;
+  font-size: 0.9em;
+  font-style: italic;
+  line-height: 1.25;
+  text-align: center;
+}
+.a-diagram figcaption i { font-style: normal; }
+.diagram-error {
+  padding: 1em;
+  border: 1pt dashed #a00;
+  color: #a00;
+  font-size: 0.9em;
+}
+
+/* Print / PDF export */
+@page {
+  size: A4;
+  margin: 0;
+}

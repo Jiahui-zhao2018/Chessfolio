@@ -1,0 +1,16 @@
+{
+  "name": "chessfolio",
+  "version": "1.0.0",
+  "description": "Create chess articles in a printed-book layout and export them as PDF.",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-check.js",
+    "build:fonts": "node scripts/build-fonts.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
